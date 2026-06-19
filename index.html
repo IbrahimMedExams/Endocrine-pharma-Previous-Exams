@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endocrine Pharmacology - Premium Dark Exam Simulator</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #090d16, #111827);
+            --accent-gradient: linear-gradient(90deg, #3b82f6, #10b981);
+            --bg-color: #0b0f19; /* خلفية داكنة فخمة ومريحة جداً للعين */
+            --card-bg: #111827; /* لون الكروت داكن متناسق */
+            --text-main: #f8fafc; /* نص أبيض ناصع ونقي */
+            --text-sub: #94a3b8; /* نص فرعي رمادي مريح */
+            --success: #10b981;
+            --error: #ef4444;
+            --border-subtle: #1f2937;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            direction: ltr;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط الدعاء العلوي المثبت والمتميز بجماله المتناسق مع الوضع الداكن */
+        .global-prayer-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #064e3b, #022c22);
+            color: #a7f3d0;
+            text-align: center;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border-bottom: 2px solid #10b981;
+            display: none;
+            direction: rtl;
+        }
+
+        /* شاشة البداية الحماسية */
+        #introScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .intro-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 45px 35px;
+            border-radius: 24px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .intro-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pulse-badge {
+            background: #ef4444;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.8s infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1.04); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .intro-prayer-box {
+            font-size: 20px;
+            font-weight: 600;
+            color: #a7f3d0;
+            margin: 30px 0;
+            min-height: 65px;
+            direction: rtl;
+            line-height: 1.7;
+            border-right: 4px solid #10b981;
+            padding-right: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .start-btn {
+            background: var(--accent-gradient);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 15px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        /* حاوية الامتحان الرئيسية */
+        .wrapper {
+            margin-top: 85px;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .quiz-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f2937;
+            padding: 16px 28px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-subtle);
+            font-weight: 600;
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #374151;
+            border-radius: 3px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            transition: width 0.3s ease;
+        }
+
+        /* حماية وإغلاق كروت الأسئلة لمنع ظهور أكثر من سؤال نهائياً تحت أي تداخل */
+        .question-card {
+            display: none !important;
+        }
+
+        .question-card.active {
+            display: block !important;
+            animation: slideCardIn 0.3s ease-out forwards;
+        }
+
+        @keyframes slideCardIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option-item {
+            background: #1f2937;
+            border: 2px solid #374151;
+            padding: 16px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            color: #cbd5e1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-item:hover {
+            background: #2d3748;
+            border-color: #3b82f6;
+            color: #60a5fa;
+            transform: translateX(4px);
+        }
+
+        .option-item.correct {
+            background-color: #064e3b !important;
+            border-color: var(--success) !important;
+            color: #a7f3d0 !important;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .option-item.incorrect {
+            background-color: #7f1d1d !important;
+            border-color: var(--error) !important;
+            color: #fca5a5 !important;
+            animation: shake 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .explanation-box {
+            background: linear-gradient(135deg, #064e3b, #022c22);
+            border-left: 5px solid var(--success);
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 25px;
+            display: none;
+            font-size: 15px;
+            color: #a7f3d0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .explanation-box h4 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-secondary {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #374151;
+        }
+
+        .btn-wrong-retake {
+            background: linear-gradient(135deg, #dc2626, #e11d48);
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-wrong-retake:hover {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        .summary-panel {
+            text-align: center;
+            display: none;
+        }
+
+        .score-box {
+            font-size: 68px;
+            font-weight: 800;
+            color: #60a5fa;
+            margin: 20px 0;
+        }
+
+        /* أنيميشن المطر المتساقط الفاخر */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            z-index: 9999;
+            top: -40px;
+            animation: globalCascadeDown 2.4s linear forwards;
+        }
+
+        @keyframes globalCascadeDown {
+            0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; transform: translateY(40px) scale(1) rotate(30deg); }
+            100% { transform: translateY(105vh) translateX(var(--x-move)) scale(1.2) rotate(var(--rot-move)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- شريط العريف العلوي المثبت والمطور للدفعة -->
+<div class="global-prayer-banner" id="globalPrayerBanner">
+    💡 إعداد أخيكم (العريف) .. لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح والتفوق 💡
+</div>
+
+<!-- شاشة البداية الحماسية -->
+<div id="introScreen">
+    <div class="intro-card">
+        <div class="pulse-badge">Live Simulator Active</div>
+        <div class="intro-title">Endocrine Pharmacology Board Set</div>
+        <p style="color: #94a3b8; font-size: 16px; margin-top: 0;">Official High-Yield Clinical Pharmacology Module</p>
+        
+        <div class="intro-prayer-box" id="introPrayerBox"></div>
+        
+        <button class="start-btn" onclick="launchExamEnvironment()">➔ Enter Examination</button>
+    </div>
+</div>
+
+<div class="wrapper" id="examWrapper" style="display: none;">
+    <div class="container">
+        <div class="quiz-metrics">
+            <span id="questionNum">Question 1 of 31</span>
+            <span id="scoreBadge">Score: 0</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBarFill"></div>
+        </div>
+
+        <div id="dynamicQuizContainer">
+            <!-- الـ JS يقوم بحقن الأسئلة هنا بشكل متزامن تماماً -->
+        </div>
+
+        <div class="nav-footer">
+            <button class="btn btn-secondary" id="prevQuestionBtn" onclick="navigateQuestion(-1)" disabled>Previous</button>
+            <button class="btn btn-primary" id="nextQuestionBtn" onclick="navigateQuestion(1)">Next Question</button>
+        </div>
+
+        <!-- لوحة عرض النتيجة النهائية الذكية وعزل الأخطاء -->
+        <div class="summary-panel" id="finalSummaryPanel">
+            <h2>🎉 Simulation Terminated!</h2>
+            <p id="summaryMessageText">Review your tactical score and parameters below.</p>
+            <div class="score-box" id="finalScoreDisplay">0 / 31</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px; margin: 0 auto;">
+                <button class="btn btn-primary" onclick="window.location.reload()">Restart Full Exam</button>
+                <button class="btn btn-wrong-retake" id="retakeWrongBtn" style="display: none;" onclick="startWrongQuestionsOnlyMode()">➔ Retake Wrong Questions Only</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const prayerText = "💚 لو الملف ده سهل عليكم أي حاجة، أتمنى تفتكروني بدعوة حلوة بظهر الغيب بالتوفيق وتيسير الحال.. ربنا يكلل تعبنا كلنا بالنجاح 💚";
+let textCharIdx = 0;
+
+function playIntroTypewriter() {
+    if (textCharIdx < prayerText.length) {
+        document.getElementById("introPrayerBox").innerHTML += prayerText.charAt(textCharIdx);
+        textCharIdx++;
+        setTimeout(playIntroTypewriter, 45);
+    }
+}
+
+function launchExamEnvironment() {
+    document.getElementById("introScreen").style.display = "none";
+    document.getElementById("globalPrayerBanner").style.display = "block";
+    document.getElementById("examWrapper").style.display = "block";
+    renderActiveQuizSet();
+}
+
+const masterExamSet = [
+    {
+        q: "1. Which of the following drugs can increase secretion of insulin:",
+        options: ["a- Metformin", "b- Pioglitazone", "c- Repaglinide", "d- Acarbose"],
+        correct: 2,
+        rationale: "Repaglinide belongs to the meglitinide class. It acts as an insulin secretagogue by binding to and closing ATP-dependent potassium channels in pancreatic beta cells, thereby stimulating insulin release."
+    },
+    {
+        q: "2. Corticosteroids should be avoided in which of the following:",
+        options: ["a- Hemolytic anemia", "b- Bronchial asthma", "c- Hypotension", "d- Rheumatoid arthritis", "e- Active tuberculosis"],
+        correct: 4,
+        rationale: "Corticosteroids strongly suppress the immune system. In patients with active (or latent) tuberculosis, steroids can severely impair the body's ability to contain the infection, leading to widespread dissemination."
+    },
+    {
+        q: "3. Treatment of osteoporosis includes which of the following:",
+        options: ["a- Alendronate", "b- L-thyroxin", "c- Parathormone", "d- Dexamethasone", "e- Mifepristone"],
+        correct: 0,
+        rationale: "Alendronate is a bisphosphonate drug that binds to bone hydroxyapatite and inhibits osteoclast-mediated bone resorption, making it a first-line treatment for osteoporosis."
+    },
+    {
+        q: "4. Conversion of T4 to T3 can be inhibited by:",
+        options: ["a- Carbimazole", "b- Propylthiouracil", "c- Thiocyanate", "d- Methimazole", "e- Potassium iodide"],
+        correct: 1,
+        rationale: "Propylthiouracil (PTU) has a dual mechanism of action: it inhibits thyroid hormone synthesis (by blocking peroxidase) AND it inhibits the peripheral 5'-deiodinase enzyme, preventing the conversion of T4 to the more active T3."
+    },
+    {
+        q: "5. Insulin's half-life is:",
+        options: ["a- 3-5 hours", "b- 3-5 minutes", "c- 3-5 days", "d- 3-5 weeks", "e- Few seconds"],
+        correct: 1,
+        rationale: "Endogenous insulin has a very short half-life of roughly 3 to 5 minutes in the circulation because it is rapidly cleared and degraded by the enzyme insulinase, primarily in the liver and kidneys."
+    },
+    {
+        q: "6. Which of the following antidiabetic drugs increases the level of GLP-1?",
+        options: ["a- Acarbose", "b- Exenatide", "c- Pioglitazone", "d- Sitagliptin"],
+        correct: 3,
+        rationale: "Sitagliptin is a DPP-4 inhibitor. By blocking the DPP-4 enzyme, it prevents the rapid degradation of endogenous incretin hormones like GLP-1, thereby increasing their active levels in the blood."
+    },
+    {
+        q: "7. The insulin preparation which can be given intravenously is:",
+        options: ["a- Regular insulin", "b- Insulin lispro", "c- Isophane insulin (NPH)", "d- Protamin zinc insulin", "e- Insulin zinc suspension"],
+        correct: 0,
+        rationale: "Regular (crystalline zinc) insulin is the only clear, un-modified insulin formulation that is safe and effective for intravenous administration, routinely used in emergencies like Diabetic Ketoacidosis (DKA)."
+    },
+    {
+        q: "8. Pancreatitis is a common side effect with:",
+        options: ["a- Metformin", "b- Canagliflozin", "c- Liraglutide", "d- Rosiglitazone"],
+        correct: 2,
+        rationale: "Liraglutide is a GLP-1 receptor agonist. Drugs in this class have been associated with a rare but serious risk of acute pancreatitis."
+    },
+    {
+        q: "9. Triiodothyronine (L-T3) is preferred over thyroxine in treatment of:",
+        options: ["a- Endemic goiter", "b- Cretinism", "c- Papillary carcinoma of thyroid", "d- Myxoedema coma"],
+        correct: 3,
+        rationale: "L-T3 (Liothyronine) has a much more rapid onset of action and higher biological potency than T4. This makes it the preferred choice for life-threatening hypothyroid emergencies like myxedema coma."
+    },
+    {
+        q: "10. Which of the following has the longest biological half-life?",
+        options: ["a- Oxytocin", "b- Parathormone", "c- Thyroxine", "d- Glucagon", "e- Insulin"],
+        correct: 2,
+        rationale: "Thyroxine (T4) has a highly prolonged biological half-life of about 7 days because it is extensively bound to plasma transport proteins, mainly Thyroxine-Binding Globulin (TBG)."
+    },
+    {
+        q: "11. It is an anti-diabetic drug used as first-line in treatment of type 2 diabetes in obese patients:",
+        options: ["a- Canagliflozin", "b- Acarbose", "c- Dapagliflozin", "d- Metformin", "e- Sulphonylureas"],
+        correct: 3,
+        rationale: "Metformin (a biguanide) is the gold standard first-line oral therapy for Type 2 Diabetes. It is especially beneficial for obese patients because it improves insulin sensitivity without causing weight gain or hypoglycemia."
+    },
+    {
+        q: "12. It is used in treatment of hyperthyroidism in pregnancy:",
+        options: ["a- Potassium iodide", "b- Levothyroxine", "c- Methimazole", "d- Radioactive iodine", "e- Propylthiouracil"],
+        correct: 4,
+        rationale: "Propylthiouracil (PTU) is the preferred antithyroid drug during the first trimester of pregnancy because it strongly binds to plasma proteins and crosses the placenta to a lesser extent than methimazole."
+    },
+    {
+        q: "13. Insulin is indicated in:",
+        options: ["a- Hypokalemia", "b- Hypoglycemia", "c- Insulin hypersensitivity", "d- Diabetes in pregnancy"],
+        correct: 3,
+        rationale: "Insulin is the treatment of choice for gestational diabetes because it does not cross the placental barrier, providing tight maternal glycemic control without directly affecting the fetus."
+    },
+    {
+        q: "14. Which of the following drugs is an insulin sensitizer:",
+        options: ["a- Chlorpropamide", "b- Rosiglitazone", "c- Glipizide", "d- Glyburide"],
+        correct: 1,
+        rationale: "Rosiglitazone is a Thiazolidinedione (TZD). It acts as an agonist at the PPAR-gamma nuclear receptors, altering gene transcription to increase insulin sensitivity in target tissues (muscle, fat, and liver)."
+    },
+    {
+        q: "15. Which of the following drugs causes severe cardiac stimulation:",
+        options: ["a- Levothyroxine", "b- Insulin", "c- Raloxifene"],
+        correct: 0,
+        rationale: "Overdose or rapid titration of Levothyroxine (synthetic T4) increases the basal metabolic rate and upregulates beta-adrenergic receptors in the heart, leading to severe palpitations, tachycardia, and arrhythmias."
+    },
+    {
+        q: "16. Estrogen partial agonist used in infertility:",
+        options: ["a- Raloxifene", "b- Clomiphene", "c- Letrozole"],
+        correct: 1,
+        rationale: "Clomiphene is a SERM that acts as an estrogen antagonist at the hypothalamus. This blocks negative feedback, causing a surge in GnRH, FSH, and LH, which stimulates ovulation in anovulatory females."
+    },
+    {
+        q: "17. Which of the following drugs can cause lactic acidosis:",
+        options: ["a- Glyburide", "b- Pioglitazone", "c- Acarbose", "d- Metformin"],
+        correct: 3,
+        rationale: "A rare but potentially fatal adverse effect of Metformin is lactic acidosis. This risk is significantly elevated in patients with underlying renal impairment, severe liver disease, or tissue hypoxia."
+    },
+    {
+        q: "18. Which of the following statements is WRONG:",
+        options: ["a- Carbimazole is used in treatment of hyperthyroidism", "b- Levothyroxine is used in treatment of hypothyroidism", "c- Methimazole is metabolized into carbimazole", "d- Propylthiouracil can be used during pregnancy", "e- Agranulocytosis is a side effect of carbimazole"],
+        correct: 2,
+        rationale: "This statement is backward. Carbimazole is actually a prodrug that is rapidly metabolized into its active form, Methimazole, after oral administration."
+    },
+    {
+        q: "19. Combined oral contraceptive pills are contraindicated in women suffering from:",
+        options: ["a- Carcinoma of breast", "b- Peptic ulcer", "c- Hyperthyroidism", "d- Heart failure", "e- Bronchial asthma"],
+        correct: 0,
+        rationale: "Estrogen-containing oral contraceptives are strictly contraindicated in patients with a history of estrogen-dependent malignancies, such as breast or endometrial carcinoma, as they can stimulate tumor growth."
+    },
+    {
+        q: "20. Minipill hormonal contraception is composed of:",
+        options: ["a- High dose estrogen + high dose progestin", "b- Low dose estrogen + low dose progestin", "c- Low dose estrogen alone", "d- Low dose progestin alone"],
+        correct: 4,
+        rationale: "The 'minipill' is an oral contraceptive that contains only a low, continuous dose of progestin and is completely free of estrogen. It is commonly used during lactation."
+    },
+    {
+        q: "21. Prednisone is converted to which of the following by the liver?",
+        options: ["a- Cortisone", "b- Hydrocortisone", "c- Prednisolone", "d- Methylprednisolone", "e- Dexamethasone"],
+        correct: 2,
+        rationale: "Prednisone is an inactive prodrug. It must be reduced by the hepatic enzyme 11-beta-hydroxysteroid dehydrogenase into its active metabolite, Prednisolone, to exert glucocorticoid effects."
+    },
+    {
+        q: "22. Which of the following steroids has a powerful sodium retaining effect?",
+        options: ["a- Cortisone", "b- Cortisol", "c- Prednisolone", "d- Fludrocortisone", "e- Dexamethasone"],
+        correct: 3,
+        rationale: "Fludrocortisone is a synthetic corticosteroid designed specifically to have an extremely potent mineralocorticoid (sodium-retaining) effect, making it the drug of choice for replacing aldosterone in Addison's disease."
+    },
+    {
+        q: "23. Glucocorticoids decrease the number of which of following circulating cells?",
+        options: ["a- Eosinophils", "b- Platelets", "c- Monocytes", "d- Neutrophils", "e- Red blood cells"],
+        correct: 0,
+        rationale: "Glucocorticoids induce a redistribution of leukocytes. They cause a marked decrease in circulating eosinophils, basophils, monocytes, and lymphocytes, while characteristically causing an increase in circulating neutrophils (neutrophilia)."
+    },
+    {
+        q: "24. The antithyroid action of carbimazole involves which of the following mechanisms?",
+        options: ["a- Inhibition of peroxidase enzyme", "b- Inhibition of deiodination of T4", "c- Destruction of thyroid cells", "d- Inhibition of thyroid hormones release", "e- Inhibition of iodine trapping"],
+        correct: 0,
+        rationale: "Carbimazole (via its active form methimazole) exerts its antithyroid effect by inhibiting the enzyme thyroid peroxidase. This blocks both the oxidation of iodide and its coupling to tyrosine residues."
+    },
+    {
+        q: "25. Adverse effects of metformin include all of the following EXCEPT:",
+        options: ["a- Lactic acidosis", "b- Loss of appetite", "c- Hypoglycemia", "d- Nausea", "e- Interfere with vitamin B12 absorption"],
+        correct: 2,
+        rationale: "Metformin is classified as an insulin sensitizer (euglycemic agent), not a secretagogue. Therefore, when used as monotherapy, it does not stimulate insulin release and rarely causes true hypoglycemia."
+    },
+    {
+        q: "26. Patients under long use of glucocorticoids are advised NOT to:",
+        options: ["a- Stop suddenly the steroid therapy", "b- Check for blood glucose", "c- Eat diet rich in potassium and calcium", "d- Decrease intake of dietary salt"],
+        correct: 0,
+        rationale: "Prolonged exogenous steroid use suppresses the Hypothalamic-Pituitary-Adrenal (HPA) axis. Sudden withdrawal removes the steroid source before the adrenal glands can recover, precipitating a life-threatening acute adrenal insufficiency (Addisonian crisis)."
+    },
+    {
+        q: "27. Which of the following is not an oral anti-diabetic drug:",
+        options: ["a- Glipizide", "b- Sitagliptin", "c- Acarbose", "d- Exenatide", "e- Repaglinide"],
+        correct: 3,
+        rationale: "Exenatide is a GLP-1 receptor agonist. Because it is a peptide, it would be degraded by digestive enzymes if taken orally, so it must be administered via subcutaneous injection."
+    },
+    {
+        q: "28. Which of the following is a progesterone antagonist:",
+        options: ["a- Aldosterone", "b- Raloxifene", "c- Mifepristone", "d- Nandrolone", "e- Cyproterone"],
+        correct: 2,
+        rationale: "Mifepristone (RU-486) is a competitive receptor antagonist at the progesterone receptor. It blocks the maintenance actions of progesterone on the endometrium, often used clinically for early medical abortion."
+    },
+    {
+        q: "29. The following is a side effect of androgen therapy?",
+        options: ["a- Nausea and vomiting", "b- Cholestatic jaundice", "c- Hyperthyroidism", "d- Hypotension", "e- Bronchial asthma"],
+        correct: 1,
+        rationale: "Hepatotoxicity, specifically manifesting as cholestatic jaundice, is a well-documented adverse effect of synthetic androgens, particularly the 17-alpha-alkylated oral testosterone derivatives."
+    },
+    {
+        q: "30. Treatment of acute lymphocytic leukemia. One month after the completion of therapy, the patient presented with excessive thirst and urination plus hypernatremia. Laboratory testing revealed pituitary diabetes insipidus. To correct these problems, this patient is likely to be treated with:",
+        options: ["a- Corticotropin", "b- Desmopressin", "c- HCG", "d- Thyrotropin"],
+        correct: 1,
+        rationale: "The patient has central (pituitary) diabetes insipidus due to a lack of ADH. Desmopressin is a synthetic analog of ADH with selective V2 receptor activity, acting on the kidneys to concentrate urine and reverse the symptoms."
+    },
+    {
+        q: "31. Hypotension is a common side effect with the following anti-diabetic drug:",
+        options: ["a- Metformin", "b- Canagliflozin", "c- Sitagliptin", "d- Rosiglitazone"],
+        correct: 1,
+        rationale: "Canagliflozin is an SGLT2 inhibitor. By actively promoting the excretion of glucose in the urine, it induces an osmotic diuresis. This fluid loss can lead to intravascular volume depletion and subsequent hypotension."
+    }
+];
+
+let activeQuestionsList = [...masterExamSet];
+let currentTrackIdx = 0;
+let sessionScore = 0;
+let trackingSelections = new Array(activeQuestionsList.length).fill(null);
+let wrongQuestionsIndices = [];
+
+function renderActiveQuizSet() {
+    const container = document.getElementById('dynamicQuizContainer');
+    container.innerHTML = '';
+    
+    activeQuestionsList.forEach((item, index) => {
+        const card = document.createElement('div');
+        // التحكم بالظهور والاختفاء أصبح متزامناً وحاسماً تماماً عن طريق كلاس active لمنع التداخل نهائياً
+        card.className = `question-card ${index === currentTrackIdx ? 'active' : ''}`;
+        card.id = `q-card-${index}`;
+        
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerText = item.q;
+        card.appendChild(qText);
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options-list';
+        
+        item.options.forEach((optionText, optionIndex) => {
+            const optionButton = document.createElement('button');
+            optionButton.className = 'option-item';
+            optionButton.innerText = optionText;
+            optionButton.onclick = (e) => processSelectedAnswer(index, optionIndex, e);
+            optionsDiv.appendChild(optionButton);
+        });
+        card.appendChild(optionsDiv);
+        
+        const explanationBoxElement = document.createElement('div');
+        explanationBoxElement.className = 'explanation-box';
+        explanationBoxElement.id = `explanation-box-${index}`;
+        explanationBoxElement.innerHTML = `<h4>💡 Rationale:</h4>${item.rationale}`;
+        card.appendChild(explanationBoxElement);
+        
+        container.appendChild(card);
+    });
+    updateInterfaceState();
+}
+
+function processSelectedAnswer(questionIndex, chosenIndex, event) {
+    if (trackingSelections[questionIndex] !== null) return;
+    
+    trackingSelections[questionIndex] = chosenIndex;
+    const currentQuestionData = activeQuestionsList[questionIndex];
+    const cardElement = document.getElementById(`q-card-${questionIndex}`);
+    const optionButtons = cardElement.querySelectorAll('.option-item');
+    const feedbackBox = document.getElementById('explanation-box-' + questionIndex);
+    
+    if (chosenIndex === currentQuestionData.correct) {
+        optionButtons[chosenIndex].classList.add('correct');
+        sessionScore++;
+        triggerTopToBottomCascade();
+    } else {
+        optionButtons[chosenIndex].classList.add('incorrect');
+        optionButtons[currentQuestionData.correct].classList.add('correct');
+        if (!wrongQuestionsIndices.includes(currentQuestionData)) {
+            wrongQuestionsIndices.push(currentQuestionData);
+        }
+    }
+    
+    document.getElementById('scoreBadge').innerText = `Score: ${sessionScore}`;
+    feedbackBox.style.display = 'block';
+}
+
+function triggerTopToBottomCascade() {
+    const cascadeGems = ['✨', '⭐', '❤️', '💖', '🌟', '💕', '💫'];
+    for (let i = 0; i < 22; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'heart-particle';
+        particle.innerText = cascadeGems[Math.floor(Math.random() * cascadeGems.length)];
+        
+        const randomLeft = Math.random() * 100;
+        particle.style.left = `${randomLeft}%`;
+        
+        const moveX = (Math.random() - 0.5) * 140;
+        const moveRot = (Math.random() - 0.5) * 540;
+        
+        particle.style.setProperty('--x-move', `${moveX}px`);
+        particle.style.setProperty('--rot-move', `${moveRot}deg`);
+        
+        particle.style.fontSize = `${Math.floor(Math.random() * 10) + 18}px`;
+        const randomDelay = Math.random() * 0.5;
+        particle.style.animationDelay = `${randomDelay}s`;
+        
+        document.body.appendChild(particle);
+        setTimeout(() => { particle.remove(); }, 2400);
+    }
+}
+
+function navigateQuestion(direction) {
+    const currentlyActiveCard = document.getElementById(`q-card-${currentTrackIdx}`);
+    if (currentlyActiveCard) {
+        currentlyActiveCard.classList.remove('active');
+    }
+    
+    currentTrackIdx += direction;
+    
+    if (currentTrackIdx >= activeQuestionsList.length) {
+        displayFinalSummaryReport();
+    } else {
+        const nextTargetCard = document.getElementById(`q-card-${currentTrackIdx}`);
+        if (nextTargetCard) {
+            nextTargetCard.classList.add('active');
+        }
+        
+        document.getElementById('prevQuestionBtn').disabled = currentTrackIdx === 0;
+        if (currentTrackIdx === activeQuestionsList.length - 1) {
+            document.getElementById('nextQuestionBtn').innerText = 'Submit Assessment';
+        } else {
+            document.getElementById('nextQuestionBtn').innerText = 'Next Question';
+        }
+        updateInterfaceState();
+    }
+}
+
+function updateInterfaceState() {
+    document.getElementById('questionNum').innerText = `Question ${currentTrackIdx + 1} of ${activeQuestionsList.length}`;
+    const horizontalProgressPercent = (currentTrackIdx / activeQuestionsList.length) * 100;
+    document.getElementById('progressBarFill').style.width = `${horizontalProgressPercent}%`;
+}
+
+function displayFinalSummaryReport() {
+    document.getElementById('dynamicQuizContainer').style.display = 'none';
+    document.querySelector('.quiz-metrics').style.display = 'none';
+    document.querySelector('.progress-bar').style.display = 'none';
+    document.getElementById('prevQuestionBtn').style.display = 'none';
+    document.getElementById('nextQuestionBtn').style.display = 'none';
+    
+    document.getElementById('finalSummaryPanel').style.display = 'block';
+    document.getElementById('finalScoreDisplay').innerText = `${sessionScore} / ${activeQuestionsList.length}`;
+    
+    const retakeWrongBtn = document.getElementById('retakeWrongBtn');
+    if (wrongQuestionsIndices.length > 0) {
+        retakeWrongBtn.style.display = 'inline-block';
+        document.getElementById('summaryMessageText').innerText = `You have ${wrongQuestionsIndices.length} mistakes. Click below to target them directly!`;
+    } else {
+        retakeWrongBtn.style.display = 'none';
+        document.getElementById('summaryMessageText').innerText = "Incredible! Flawless execution. Perfect Score!";
+    }
+}
+
+function startWrongQuestionsOnlyMode() {
+    activeQuestionsList = [...wrongQuestionsIndices];
+    wrongQuestionsIndices = [];
+    currentTrackIdx = 0;
+    sessionScore = 0;
+    trackingSelections = new Array(activeQuestionsList.length).fill(null);
+    
+    document.getElementById('finalSummaryPanel').style.display = 'none';
+    document.getElementById('dynamicQuizContainer').style.display = 'block';
+    document.querySelector('.quiz-metrics').style.display = 'flex';
+    document.querySelector('.progress-bar').style.display = 'block';
+    document.getElementById('prevQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').style.display = 'inline-block';
+    document.getElementById('nextQuestionBtn').innerText = activeQuestionsList.length === 1 ? 'Submit Assessment' : 'Next Question';
+    document.getElementById('scoreBadge').innerText = `Score: 0`;
+    
+    renderActiveQuizSet();
+}
+
+window.onload = playIntroTypewriter;
+</script>
+
+</body>
+</html>
